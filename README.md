@@ -1,7 +1,6 @@
 # exp_8_design_and_simulation_of_dipole_antenna
-Design and Simulation of a Halfwave Dipole Antenna using using Ansys HFSS
-# Experiment 8 — Design and Simulation of a Half-Wave Dipole Antenna Using Ansys HFSS
 
+# Experiment 8 — Design and Simulation of a Half-Wave Dipole Antenna Using Ansys HFSS
 
 ---
 
@@ -21,31 +20,37 @@ A **dipole antenna** is one of the simplest and most widely used radiating struc
 
 For a thin half-wave dipole:
 
-```
-Length, L = λ/2 = c / (2f)
-```
+$$
+L = \frac{\lambda}{2} = \frac{c}{2f}
+$$
 
-where **c** is the velocity of light and **f** is the operating frequency.
+where:
 
-Each arm of the dipole is therefore λ/4 long. In practice the physical length is slightly less than the calculated free-space value because of the end effect, so a **length reduction factor (k)**, typically 0.95, is applied:
+- c = Velocity of light (3 × 10⁸ m/s)
+- f = Operating frequency
+- λ = Wavelength
 
-```
-L(effective) = k × (λ/2)
-```
+Each arm of the dipole is approximately λ/4 long. In practice, the physical length is slightly less than the calculated free-space value due to end effects.
 
-The radius of the dipole conductor is generally chosen such that L/d (length-to-diameter ratio) lies between 100 and 1000 for a thin-wire approximation to hold.
+Therefore:
 
-**Key characteristics of an ideal half-wave dipole:**
+$$
+L_{\text{effective}} = k \times \frac{\lambda}{2}
+$$
 
-| Parameter | Typical value |
+where k is the length reduction factor, typically 0.95.
+
+**Key Characteristics of a Half-Wave Dipole:**
+
+| Parameter | Typical Value |
 |---|---|
-| Input impedance (free space) | ≈ 73 + j42.5 Ω |
-| Directivity | ≈ 2.15 dBi |
-| Radiation pattern (E-plane) | Figure-of-eight |
-| Radiation pattern (H-plane) | Omnidirectional (circular) |
-| Bandwidth | Narrow (few %) |
+| Input Impedance | Approximately 73 + j42.5 Ω |
+| Directivity | 2.15 dBi |
+| E-plane Radiation Pattern | Figure-of-eight |
+| H-plane Radiation Pattern | Omnidirectional |
+| Bandwidth | Narrow |
 
-The antenna is usually fed at the centre gap using a **lumped port** or a **wave port**, and its performance is evaluated using the reflection coefficient (S11), VSWR, gain, directivity and 3-D radiation pattern obtained from the simulation.
+The antenna is fed at the centre using a lumped port or wave port. Its performance is evaluated using S11, VSWR, gain, directivity and radiation patterns.
 
 ---
 
@@ -53,76 +58,93 @@ The antenna is usually fed at the centre gap using a **lumped port** or a **wave
 
 | Parameter | Value |
 |---|---|
-| Operating frequency (f) | ______ GHz |
-| Wavelength, λ = c/f | ______ mm |
-| Dipole length, L = λ/2 | ______ mm |
-| Arm length, L/2 | ______ mm |
-| Conductor radius | ______ mm |
-| Feed gap | ______ mm |
-| Substrate / boundary | Radiation box (λ/4 air-buffer on all sides) |
+| Operating Frequency (f) | 2.4 GHz |
+| Wavelength (λ = c/f) | 125 mm |
+| Dipole Length (L = λ/2) | 62.5 mm |
+| Effective Dipole Length (0.95 × λ/2) | 59.375 mm |
+| Arm Length (L/2) | 29.6875 mm |
+| Conductor Radius | 0.5 mm |
+| Feed Gap | 1 mm |
+| Substrate / Boundary | Radiation Box (λ/4 air buffer) |
 
 ---
 
 ## Procedure
 
-1. **Launch Ansys HFSS** and create a new project. Insert an **HFSS Design** with solution type **Driven Modal**.
-2. **Set the model units** to mm (or the unit convenient for the design).
-3. **Draw the dipole:**
-   - Create two cylinders (or thin rectangular strips) of radius *r* and length *L/2* each, placed along the Z-axis, separated by a small feed gap at the origin.
-   - Assign the material as a **perfect conductor (PEC)** or copper.
-4. **Assign the excitation:**
-   - At the feed gap, create a small sheet/line and assign a **Lumped Port** (with an appropriate impedance line and resistance, typically 50 Ω) or a **Lumped RLC/Gap Source**.
-5. **Create the radiation boundary:**
-   - Draw an **air box** (vacuum) around the dipole, at least λ/4 away from the antenna in all directions.
-   - Assign the outer surface of the air box as a **Radiation Boundary**.
-6. **Set up the analysis:**
-   - Add a **Solution Setup** with the solution frequency equal to the design frequency.
-   - Add a **Frequency Sweep** (Fast/Interpolating) over the band of interest.
-7. **Add radiation pattern reports:**
-   - Insert a **Far Field Setup** (Infinite Sphere) to compute the 3-D radiation pattern.
-8. **Validate and run the simulation** (Validation Check → Analyze All).
-9. **Post-process the results:**
-   - Plot **S11 (return loss)** vs frequency.
-   - Plot **VSWR** vs frequency.
-   - Plot the **2-D polar** and **3-D radiation patterns**.
-   - Note the **gain**, **directivity** and **radiation efficiency** at the resonant frequency.
+1. Launch Ansys HFSS and create a new project. Insert an HFSS Design with solution type Driven Modal.
+2. Set the model units to millimetres (mm).
+3. Draw the dipole antenna using two cylindrical conductors placed along the Z-axis, separated by a small feed gap.
+4. Assign the material as Perfect Electric Conductor (PEC) or copper.
+5. Create a lumped port at the feed gap with an appropriate impedance of 50 Ω.
+6. Create an air box around the dipole, maintaining a minimum λ/4 distance from the antenna structure.
+7. Assign a Radiation Boundary to the outer surface of the air box.
+8. Add a solution setup with the operating frequency of 2.4 GHz.
+9. Add a frequency sweep over the required frequency range.
+10. Create a Far Field Setup using an Infinite Sphere.
+11. Perform validation and run the simulation.
+12. Plot S11, VSWR, 2-D radiation patterns and 3-D radiation patterns.
+13. Observe and record the gain and radiation characteristics of the antenna.
 
 ---
 
 ## Observations
+<img width="1600" height="899" alt="image" src="https://github.com/user-attachments/assets/4b760851-0b88-4348-802b-8fdb937a44ab" />
+<img width="1600" height="899" alt="image" src="https://github.com/user-attachments/assets/665eb2f1-2872-43d1-aae6-aa1f5c734597" />
 
-*(Include your own table / plots relevant to the experiment.)*
 
+The half-wave dipole antenna was modelled and simulated using Ansys HFSS at an operating frequency of 2.4 GHz.
+
+### Simulation Results
+
+| Parameter | Observed Value |
+|---|---|
+| Resonant Frequency | 2.4 GHz |
+| Return Loss (S11) | -20 dB |
+| VSWR | 1.22 |
+| Gain | 2.15 dBi |
+| Directivity | Approximately 2.15 dBi (ideal reference) |
 
 ### Graphs
 
-* S11 vs frequency
-*(Include your own graph)*
 
-* VSWR vs frequency
-*(Include your own graph)*
+**1. S11 vs Frequency**
+<img width="1600" height="899" alt="image" src="https://github.com/user-attachments/assets/58f20c74-7426-44d2-b4c7-4a8a8110662d" />
+The return loss graph shows the reflection coefficient of the antenna over the operating frequency range.
 
-* 2-D E-plane and H-plane radiation patterns
-*(Include your own graph)*
+**2. VSWR vs Frequency**
+<img width="1600" height="899" alt="image" src="https://github.com/user-attachments/assets/e298d1f2-ed60-4bcd-8783-786df58d295f" />
+
+The VSWR graph indicates the impedance matching characteristics of the antenna.
+
+**3. 2-D E-plane and H-plane Radiation Patterns**
+<img width="1623" height="666" alt="image" src="https://github.com/user-attachments/assets/afc578ad-cfca-4ecf-a97e-13321546a9f4" />
+
+The E-plane shows a figure-of-eight radiation pattern, while the H-plane shows an approximately omnidirectional radiation pattern.
+
+**4. 3-D Radiation Pattern**
+
+The 3-D radiation pattern represents the radiation distribution of the antenna in different directions.
+
 ---
 
 ## Precautions
 
-1. Ensure the radiation boundary is at least λ/4 away from the antenna structure on all sides to avoid reflection errors.
-2. Mesh the model finely enough (especially near the feed gap) for accurate convergence.
-3. Verify that the port impedance matches the intended feed impedance before analysing S11/VSWR.
+1. Ensure the radiation boundary is at least λ/4 away from the antenna structure on all sides to reduce reflection errors.
+2. Mesh the model finely, especially near the feed gap, for accurate convergence.
+3. Verify that the port impedance matches the intended feed impedance before analysing S11 and VSWR.
 4. Check for geometry validation errors before running the simulation.
+5. Ensure the correct operating frequency and material properties are assigned.
+
+---
 
 ## Result
- 
-Resonant Frequency = GHz  
 
-Return loss = dB
+The half-wave dipole antenna was designed and simulated successfully using Ansys HFSS at a resonant frequency of **2.4 GHz**.
 
-VSWR = 
+The observed return loss was **-20 dB**, VSWR was **1.22**, and gain was **2.15 dBi**.
 
-Gain = 
+---
 
 ## Conclusion
 
-A half-wave dipole antenna was designed and simulated at ______ GHz using Ansys HFSS.
+A half-wave dipole antenna was successfully designed and simulated at 2.4 GHz using Ansys HFSS. The antenna characteristics were studied through return loss, VSWR, gain and radiation patterns. The obtained results indicate good impedance matching and the expected radiation characteristics of a half-wave dipole antenna.
